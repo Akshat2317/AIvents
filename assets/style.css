@@ -1,0 +1,259 @@
+/* =========================
+   Global Event Theme
+   ========================= */
+
+:root {
+    --bg-gradient-start: #050816;
+    --bg-gradient-end:   #0b1220;
+    --accent:            #facc15;  /* gold accent */
+    --accent-soft:       #fde68a;
+    --primary:           #1d4ed8;  /* formal blue */
+    --primary-soft:      #60a5fa;
+    --surface:           rgba(15, 23, 42, 0.92);
+    --surface-soft:      rgba(15, 23, 42, 0.7);
+    --border-subtle:     rgba(148, 163, 184, 0.45);
+    --text-main:         #e5e7eb;
+    --text-muted:        #9ca3af;
+    --danger:            #ef4444;
+}
+
+/* Smooth fade-in animation for all pages */
+.fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Generic card used across dashboards and event pages */
+.glass-card {
+    backdrop-filter: blur(20px);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(250, 204, 21, 0.12), transparent 55%),
+                var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.6);
+}
+
+/* Subtle hover elevation used for cards/lists */
+.hover-lift {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.85);
+    border-color: rgba(250, 204, 21, 0.8);
+}
+
+/* Primary CTA buttons (Participate, Create Event, etc.) */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-soft) 60%, var(--accent) 100%);
+    color: #0b1120;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.6);
+}
+
+/* Secondary buttons / links */
+.btn-secondary {
+    background: transparent;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    color: var(--text-main);
+    padding: 0.5rem 1.3rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.btn-secondary:hover {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* Input / form fields */
+.glass-input {
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text-main);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.glass-input::placeholder {
+    color: var(--text-muted);
+}
+.glass-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.5);
+    background: rgba(15, 23, 42, 1);
+}
+
+/* Chat box styling (live event chat) */
+.chat-box {
+    height: 320px;
+    overflow-y: auto;
+    background: radial-gradient(circle at top, rgba(37, 99, 235, 0.18), transparent 60%),
+                radial-gradient(circle at bottom, rgba(15, 23, 42, 0.95), #020617);
+    border-radius: 1.1rem;
+    padding: 1rem 0.75rem;
+    scroll-behavior: smooth;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+/* Chat bubble styles */
+.chat-bubble {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+}
+.chat-avatar {
+    background: radial-gradient(circle at 30% 0%, var(--accent) 0%, var(--primary-soft) 40%, var(--primary) 100%);
+    color: #020617;
+    border-radius: 999px;
+    border: 2px solid rgba(15, 23, 42, 0.9);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.7);
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+}
+.chat-user {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+.chat-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+.chat-msg {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(37, 99, 235, 0.85));
+    color: #e5e7eb;
+    border-radius: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    margin-top: 0.08rem;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.9);
+    word-break: break-word;
+    animation: chatPop 0.28s cubic-bezier(.68,-0.55,.27,1.55);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+@keyframes chatPop {
+    0% { transform: scale(0.85) translateY(6px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.chat-bubble:hover .chat-msg {
+    border-color: var(--accent);
+}
+
+/* Chat input area */
+.chat-input-area {
+    display: flex;
+    gap: 0.55rem;
+    margin-top: 0.5rem;
+}
+.chat-input-area .glass-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Scrollbar styling for chat */
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.8);
+    border-radius: 4px;
+}
+.chat-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =========================
+   Responsive Tweaks
+   ========================= */
+
+@media (max-width: 768px) {
+    /* Make cards breathe a bit less on small screens */
+    .glass-card {
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.7);
+    }
+
+    /* Primary / secondary buttons full width when used in stacked layouts */
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Chat box slightly shorter so it fits under video on mobiles */
+    .chat-box {
+        height: 260px;
+        padding: 0.75rem 0.6rem;
+    }
+
+    /* Chat input: keep everything on one line but with more compact spacing */
+    .chat-input-area {
+        gap: 0.4rem;
+    }
+
+    .chat-msg {
+        font-size: 0.9rem;
+    }
+
+    /* Reduce header horizontal padding for smaller screens (Tailwind classes + this tweak) */
+    nav > div {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Tighten typography for very small devices */
+    h1, .text-4xl {
+        font-size: 1.8rem !important;
+    }
+
+    h2, .text-3xl {
+        font-size: 1.5rem !important;
+    }
+
+    .chat-box {
+        height: 220px;
+    }
+
+    /* Stack navbar items a bit nicer on extra small screens if needed */
+    nav ul {
+        gap: 0.9rem;
+        font-size: 0.8rem;
+    }
+}
